@@ -14,6 +14,7 @@ Menus, labels and code comments are in European Portuguese.
 - **Clickable notifications**: clicking one takes you to the app's window, or opens the app if it's closed
 - **On-screen indicator** for volume, microphone and brightness keys (SwayOSD)
 - **wofi**, **kitty** and **starship** themes to match
+- **Shortcut list** you can search, read live from the Hyprland config
 - **Night light** from 21:00 to 7:30, with a shortcut to toggle it
 - **Battery saving** when idle on battery: screen off after 6 minutes, suspend after 15 (not while audio is playing)
 - **Low battery warnings** at 15%, then every 5 minutes from 5%
@@ -48,6 +49,7 @@ The installer copies the files to `~/.config` and `~/.local/bin`. Anything it wo
 
 | Keys | Action |
 | --- | --- |
+| `Super` + `A` | Searchable list of every shortcut |
 | `Super` + `Q` / `E` / `R` | Terminal / files / app menu |
 | `Super` + `C` / `V` | Close / float window |
 | `Super` + `N` | Notification centre |

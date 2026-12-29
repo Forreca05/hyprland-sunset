@@ -232,68 +232,72 @@ hl.device({
 local mainMod = "SUPER"
 
 -- Terminal / Apps
-hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
+hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal), { desc = "Apps: Abrir o terminal" })
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager), { desc = "Apps: Abrir os ficheiros" })
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu), { desc = "Apps: Procurar e abrir uma app" })
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"), { desc = "Sistema: Terminar a sessão (fecha tudo)" })
 
 -- Window management
-hl.bind(mainMod .. " + C", hl.dsp.window.close())
-hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
+hl.bind(mainMod .. " + C", hl.dsp.window.close(), { desc = "Janelas: Fechar a janela" })
+hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }), { desc = "Janelas: Soltar a janela ou voltar a encaixá-la" })
+hl.bind(mainMod .. " + P", hl.dsp.window.pseudo(), { desc = "Janelas: Manter o tamanho próprio da janela" })
 -- (era SUPER+J, que também muda o foco para baixo: corriam os dois)
-hl.bind(mainMod .. " + Tab", hl.dsp.window.cycle_next())
+hl.bind(mainMod .. " + Tab", hl.dsp.window.cycle_next(), { desc = "Janelas: Passar à janela seguinte" })
 
 -- Print Screen
-hl.bind("XF86SelectiveScreenshot",         hl.dsp.exec_cmd("hyprshot -m output -o ~/Pictures/Screenshots"))
-hl.bind("SHIFT + XF86SelectiveScreenshot", hl.dsp.exec_cmd("hyprshot -m region -o ~/Pictures/Screenshots"))
-hl.bind("CTRL + XF86SelectiveScreenshot",  hl.dsp.exec_cmd("hyprshot -m window -o ~/Pictures/Screenshots"))
+hl.bind("XF86SelectiveScreenshot",         hl.dsp.exec_cmd("hyprshot -m output -o ~/Pictures/Screenshots"), { desc = "Capturas: Capturar o ecrã inteiro" })
+hl.bind("SHIFT + XF86SelectiveScreenshot", hl.dsp.exec_cmd("hyprshot -m region -o ~/Pictures/Screenshots"), { desc = "Capturas: Capturar uma zona" })
+hl.bind("CTRL + XF86SelectiveScreenshot",  hl.dsp.exec_cmd("hyprshot -m window -o ~/Pictures/Screenshots"), { desc = "Capturas: Capturar uma janela" })
 
 -- Teclado HP (dongle Unifying): a tecla de "print screen" nao manda PrtScn nenhum,
 -- manda um macro de hardware que simula o atalho nativo do Windows Win+Shift+S
 -- (Recorte e Esboço). Por isso basta vincular esse combo a um screenshot de regiao.
-hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m region -o ~/Pictures/Screenshots"))
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m region -o ~/Pictures/Screenshots"), { desc = "Capturas: Capturar uma zona" })
 
 -- F10 abre o Firefox, exceto no teclado do portátil (onde o F10 fica livre para as apps)
-hl.bind("F10", hl.dsp.exec_cmd("firefox"), { device = { inclusive = false, list = { "at-translated-set-2-keyboard" } } })
+hl.bind("F10", hl.dsp.exec_cmd("firefox"), { device = { inclusive = false, list = { "at-translated-set-2-keyboard" } }, desc = "Apps: Abrir o Firefox (só em teclado externo)" })
 
 -- Lock
-hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("hyprlock"), { desc = "Sistema: Bloquear o ecrã" })
 
 
 -- Centro de notificações
-hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t -sw"), { desc = "Sistema: Abrir ou fechar as notificações" })
 
 -- Luz noturna: liga/desliga à mão (o horário está no hyprsunset.conf)
-hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("~/.config/hypr/luz-noturna.sh"))
+hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("~/.config/hypr/luz-noturna.sh"), { desc = "Sistema: Ligar ou desligar a luz noturna" })
+
+-- Lista de todos os atalhos. Lê o "desc" de cada hl.bind: ao criares um atalho,
+-- escreve lá "Grupo: o que faz" e ele aparece na lista
+hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("~/.config/hypr/atalhos.py"), { desc = "Sistema: Ver esta lista de atalhos" })
 
 -- Power menu
-hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("~/.config/hypr/power.sh"))
+hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("~/.config/hypr/power.sh"), { desc = "Sistema: Menu de energia (suspender, desligar...)" })
 
 -- Volume (o osd.sh muda o valor e mostra o indicador no ecrã)
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("~/.local/bin/osd.sh vol+"),      { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("~/.local/bin/osd.sh vol-"),      { locked = true, repeating = true })
-hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("~/.local/bin/osd.sh mudo"),     { locked = true, repeating = true })
-hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("~/.local/bin/osd.sh mic"),   { locked = true, repeating = true })
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("~/.local/bin/osd.sh vol+"),      { locked = true, repeating = true, desc = "Som: Aumentar o volume" })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("~/.local/bin/osd.sh vol-"),      { locked = true, repeating = true, desc = "Som: Baixar o volume" })
+hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("~/.local/bin/osd.sh mudo"),     { locked = true, repeating = true, desc = "Som: Tirar ou pôr o som" })
+hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("~/.local/bin/osd.sh mic"),   { locked = true, repeating = true, desc = "Som: Ligar ou desligar o microfone" })
 
 -- Brightness
-hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("~/.local/bin/osd.sh brilho+"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("~/.local/bin/osd.sh brilho-"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("~/.local/bin/osd.sh brilho+"), { locked = true, repeating = true, desc = "Sistema: Aumentar o brilho" })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("~/.local/bin/osd.sh brilho-"), { locked = true, repeating = true, desc = "Sistema: Baixar o brilho" })
 
 -- Media keys
-hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
+hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true, desc = "Som: Música seguinte" })
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true, desc = "Som: Tocar ou parar a música" })
+hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true, desc = "Som: Tocar ou parar a música" })
+hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true, desc = "Som: Música anterior" })
 
 -- Focus
-hl.bind(mainMod .. " + h", hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + j", hl.dsp.focus({ direction = "down" }))
-hl.bind(mainMod .. " + k", hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + l", hl.dsp.focus({ direction = "right" }))
+hl.bind(mainMod .. " + h", hl.dsp.focus({ direction = "left" }), { desc = "Janelas: Ir para a janela da esquerda" })
+hl.bind(mainMod .. " + j", hl.dsp.focus({ direction = "down" }), { desc = "Janelas: Ir para a janela de baixo" })
+hl.bind(mainMod .. " + k", hl.dsp.focus({ direction = "up" }), { desc = "Janelas: Ir para a janela de cima" })
+hl.bind(mainMod .. " + l", hl.dsp.focus({ direction = "right" }), { desc = "Janelas: Ir para a janela da direita" })
 
 -- Workspaces: mainMod + [1-9] muda, mainMod + SHIFT + [1-9] move a janela
 for i = 1, 9 do
-    hl.bind(mainMod .. " + " .. i,         hl.dsp.focus({ workspace = i }))
-    hl.bind(mainMod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
+    hl.bind(mainMod .. " + " .. i,         hl.dsp.focus({ workspace = i }), { desc = "Ecrãs: Ir para o ecrã com esse número" })
+    hl.bind(mainMod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }), { desc = "Ecrãs: Levar a janela para esse ecrã" })
 end
