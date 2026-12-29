@@ -1,0 +1,77 @@
+/* Catppuccin Mocha, a condizer com a barra */
+@define-color base #0b0f2b;
+@define-color surface0 #232a55;
+@define-color surface1 #343c6e;
+@define-color overlay1 #7f849c;
+@define-color text #cdd6f4;
+@define-color mauve #ff5c85;
+@define-color lavender #ff5c85;
+
+* {
+    font-family: "CaskaydiaCove Nerd Font", monospace;
+    font-size: 16px;
+    outline: none;
+    box-shadow: none;
+}
+
+window {
+    background-color: transparent;
+}
+
+/* Cartão translúcido: o Hyprland desfoca o que está por trás */
+#outer-box {
+    background-color: alpha(@base, 0.88);
+    border: 2px solid @lavender;
+    border-radius: 18px;
+    padding: 16px;
+}
+
+#input {
+    background-color: @surface0;
+    color: @text;
+    caret-color: @mauve;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+#input:focus {
+    border-color: @mauve;
+}
+
+#input image {
+    color: @mauve;
+    margin-right: 8px;
+}
+
+#scroll,
+#inner-box {
+    background-color: transparent;
+    border: none;
+}
+
+#entry {
+    padding: 8px 12px;
+    margin: 2px 0;
+    border-radius: 12px;
+    background-color: transparent;
+}
+
+#entry:selected {
+    background-color: alpha(@mauve, 0.18);
+}
+
+#img {
+    margin-right: 14px;
+}
+
+#text {
+    color: @text;
+}
+
+#entry:selected #text {
+    color: @mauve;
+    font-weight: bold;
+}

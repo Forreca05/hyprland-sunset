@@ -1,0 +1,223 @@
+/* Painéis de rede e de som (~/.local/bin/waybar-painel.py)
+   Mesma paleta da barra, tirada do wallpaper sunset-drive.png */
+@define-color noite #0b0f2b;
+@define-color ceu #232a55;
+@define-color ceu2 #343c6e;
+@define-color rosa #ff5c85;
+@define-color sol #ffc46b;
+@define-color texto #dfe3fa;
+@define-color suave #a3abd4;
+
+window.layer {
+    background: transparent;
+}
+
+window.layer * {
+    font-family: "CaskaydiaCove Nerd Font", monospace;
+    font-size: 14px;
+    outline: none;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+@keyframes abrir {
+    from { opacity: 0; transform: translateY(-14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.panel {
+    background-color: @noite;
+    color: @texto;
+    border: 2px solid @rosa;
+    border-radius: 18px;
+    margin: 9px;
+    padding: 14px;
+    animation: abrir 180ms ease-out;
+}
+
+/* ---- Textos ---- */
+.title { font-size: 18px; font-weight: bold; }
+
+.section {
+    color: @suave;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 4px 4px 0 4px;
+}
+
+.empty { color: @suave; padding: 8px; }
+.dim { color: @suave; }
+.error { color: @rosa; font-size: 13px; }
+
+.tag {
+    color: @suave;
+    font-size: 11px;
+}
+
+/* ---- Botões ---- */
+.panel button {
+    background: transparent;
+    border: none;
+    color: @texto;
+    min-height: 0;
+    min-width: 0;
+    padding: 0;
+    transition: background-color 150ms ease;
+}
+
+.panel button.icon {
+    border-radius: 10px;
+    padding: 5px 9px;
+}
+
+.panel button.icon label { font-size: 18px; }
+.panel button.icon:hover { background-color: @ceu2; }
+
+@keyframes rodar { to { transform: rotate(360deg); } }
+.panel button.spin label { animation: rodar 1s linear infinite; color: @sol; }
+
+.panel button.row,
+.panel .row.static {
+    border-radius: 11px;
+    padding: 8px 10px;
+}
+
+.panel button.row:hover { background-color: @ceu; }
+.panel button.chosen { background-color: @ceu2; font-weight: bold; }
+
+.row-icon { font-size: 18px; color: @suave; padding-right: 5px; }
+.row-icon.on,
+.chosen .row-icon,
+.check { color: @sol; }
+
+/* ---- Rede atual: o cartão do pôr do sol ---- */
+.card {
+    background-image: linear-gradient(110deg, @rosa, @sol);
+    color: @noite;
+    border-radius: 14px;
+    padding: 12px;
+}
+
+.card.off { background-image: none; background-color: @ceu; color: @texto; }
+.card .big-icon { font-size: 32px; padding-right: 14px; }
+.card .name { font-size: 17px; font-weight: bold; }
+.card .sub { font-size: 13px; }
+
+.panel button.chip {
+    background-color: alpha(@noite, 0.14);
+    color: @noite;
+    border-radius: 9px;
+    padding: 5px 8px;
+}
+
+.panel button.chip:hover { background-color: alpha(@noite, 0.26); }
+.chip .key { font-size: 11px; }
+.chip .value { font-size: 12px; font-weight: bold; }
+
+/* ---- Password ---- */
+.ask { padding: 2px 4px 8px 4px; }
+
+.ask passwordentry {
+    background-color: @ceu;
+    color: @texto;
+    caret-color: @sol;
+    border: 2px solid @ceu2;
+    border-radius: 10px;
+    padding: 5px 10px;
+    min-height: 0;
+}
+
+.ask passwordentry:focus-within { border-color: @rosa; }
+
+.panel button.primary {
+    background-color: @rosa;
+    color: @noite;
+    font-weight: bold;
+    border-radius: 10px;
+    padding: 6px 14px;
+}
+
+.panel button.primary:hover { background-color: @sol; }
+
+/* ---- Interruptores ---- */
+.panel switch {
+    background: @ceu2;
+    border: none;
+    border-radius: 12px;
+    padding: 3px;
+    margin: 0;
+    min-height: 0;
+    min-width: 0;
+}
+
+.panel switch:checked { background: @rosa; }
+
+.panel switch > slider {
+    background: @texto;
+    border: none;
+    border-radius: 9px;
+    margin: 0;
+    min-width: 16px;
+    min-height: 16px;
+}
+
+.panel switch image { opacity: 0; -gtk-icon-size: 1px; min-width: 0; min-height: 0; margin: 0; padding: 0; }
+
+/* ---- Som ---- */
+.group,
+.app {
+    background-color: alpha(@ceu, 0.55);
+    border-radius: 14px;
+    padding: 8px;
+}
+
+.app { padding: 9px 10px 4px 10px; }
+
+.number { color: @suave; font-size: 13px; }
+
+.panel scale { padding: 8px 4px; }
+
+.panel scale trough {
+    background-color: @ceu2;
+    border: none;
+    border-radius: 6px;
+    min-height: 10px;
+}
+
+.panel scale highlight {
+    background-image: linear-gradient(90deg, @rosa, @sol);
+    border: none;
+    border-radius: 6px;
+    min-height: 10px;
+}
+
+.panel scale slider {
+    background: @texto;
+    border: none;
+    border-radius: 9px;
+    min-width: 18px;
+    min-height: 18px;
+    margin: -5px;
+}
+
+.small scale trough,
+.small scale highlight { min-height: 6px; }
+
+.small scale slider {
+    min-width: 14px;
+    min-height: 14px;
+    margin: -5px;
+}
+
+.slider.muted scale highlight { background-image: none; background-color: @suave; }
+.slider.muted button.icon label { color: @rosa; }
+
+.panel scrollbar { background: transparent; border: none; }
+.panel scrollbar slider { background-color: @ceu2; border-radius: 4px; min-width: 4px; }
+
+tooltip {
+    background-color: @noite;
+    color: @texto;
+    border: 2px solid @ceu2;
+    border-radius: 10px;
+}

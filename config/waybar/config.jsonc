@@ -1,0 +1,143 @@
+{
+  "position": "top",
+  // ext/workspaces e não hyprland/workspaces: com o hyprland.lua, o socket do
+  // Hyprland só aceita Lua e o clique do módulo hyprland/workspaces (que envia
+  // "dispatch workspace N") dá erro. Este usa o protocolo ext-workspace-v1.
+  "modules-left": ["ext/workspaces"],
+  "modules-center": ["hyprland/window"],
+  "modules-right": ["cpu#alert","memory#alert","tray","custom/notificacoes","custom/vpn","pulseaudio","group/power","clock"],
+
+  "ext/workspaces": {
+    "format": "{name}",
+    "on-click": "activate",
+    // sort-by-id ordena pelo ID do protocolo ext-workspace (ordem de criação),
+    // não pelo número do ecrã. sort-by-name ordena numericamente pelo nome.
+    "sort-by-name": true
+  },
+
+  "custom/vpn": {
+    "exec": "~/.local/bin/waybar-vpn.sh",
+    "return-type": "json",
+    // Atualiza logo quando usas o menu (sinal 8); senão, de 10 em 10 s
+    "interval": 10,
+    "signal": 8,
+    // Painel com as redes Wi-Fi e as VPNs (as do NetworkManager)
+    "on-click": "~/.local/bin/waybar-painel.py rede",
+    "tooltip": true
+  },
+
+  // Sino das notificações, ao lado da rede: cheio e rosa com contador
+  // quando há alguma, só o contorno quando não há, riscado em "Não incomodar"
+  "custom/notificacoes": {
+    // O sed esconde o "0" e traduz a dica
+    "exec": "swaync-client -swb | sed -u -E 's/\"text\": \"0\"/\"text\": \"\"/; s/\"text\": \"([0-9]+)\"/\"text\": \" \\1\"/; s/\"tooltip\": \"0? ?Notifications?\"/\"tooltip\": \"Sem notificações\"/; s/\"tooltip\": \"1 Notifications?\"/\"tooltip\": \"1 notificação\"/; s/ Notifications?\"/ notificações\"/'",
+    "return-type": "json",
+    "format": "<span size='130%'>{icon}</span><span foreground='#cdd6f4'>{text}</span>",
+    "format-icons": {
+      "none": "\uf0a2",
+      "notification": "\uf0f3",
+      "dnd-none": "\uf1f6",
+      "dnd-notification": "\uf1f6",
+      "inhibited-none": "\uf0a2",
+      "inhibited-notification": "\uf0f3",
+      "dnd-inhibited-none": "\uf1f6",
+      "dnd-inhibited-notification": "\uf1f6"
+    },
+    // Esquerdo: abre/fecha o painel. Direito: liga/desliga "Não incomodar"
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  },
+
+  // Passa o rato na bateria para ver o CPU e a RAM
+  "group/power": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 250,
+      "transition-left-to-right": false
+    },
+    "modules": ["battery","memory","cpu"]
+  },
+
+  "hyprland/window": {
+    "max-length": 45
+  },
+
+  "cpu": {
+    "interval": 5,
+    "format": "<span size='130%' foreground='#fab387'> </span> {usage}%",
+    "states": { "high": 85 },
+    "on-click": "kitty top"
+  },
+  "memory": {
+    "interval": 10,
+    "format": "<span foreground='#cba6f7'>RAM</span> {percentage}%",
+    "states": { "high": 85 },
+    "tooltip-format": "RAM: {used:0.1f} de {total:0.1f} GiB\nSwap: {swapUsed:0.1f} GiB",
+    "on-click": "kitty top"
+  },
+
+  // Só aparecem na barra quando passam dos 85%
+  "cpu#alert": {
+    "interval": 5,
+    "format": "",
+    "format-high": "<span size='130%'> </span> {usage}%",
+    "states": { "high": 85 },
+    "on-click": "kitty top"
+  },
+  "memory#alert": {
+    "interval": 10,
+    "format": "",
+    "format-high": "RAM {percentage}%",
+    "states": { "high": 85 },
+    "on-click": "kitty top"
+  },
+
+  "tray": {
+    "icon-size": 20,
+    "spacing": 6,
+    // O Claude põe um ícone na barra que não faz falta; o do nm-applet foi
+    // trocado pelo do módulo custom/vpn (que abre o painel de rede)
+    "ignore-list": ["Claude_status_icon_1", "nm-applet"]
+  },
+  "clock": {
+    // Reduzido o espaço depois do ícone do relógio
+    "format": "<span size='120%'> </span>{:%a %d %H:%M}",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+    "on-click": "gsimplecal",
+    "on-click-right": "swaync-client -t -sw"
+  },
+
+  "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    // Removido o espaço extra a seguir ao </span> para o texto colar mais ao ícone
+    "format": "<span size='130%' foreground='#a6e3a1'>{icon} </span>{capacity}%",
+    "format-warning": "<span size='130%' foreground='#f9e2af'>{icon} </span>{capacity}%",
+    "format-critical": "<span size='130%' foreground='#f38ba8'>{icon} </span>{capacity}%",
+    "format-charging": "<span size='130%' foreground='#a6e3a1'> </span>{capacity}%",
+    "format-plugged": "<span size='130%' foreground='#a6e3a1'> </span>{capacity}%",
+    "format-alt": "<span size='130%' foreground='#a6e3a1'>{icon} </span>{time}",
+    "format-full": "<span size='130%' foreground='#a6e3a1'> </span>{capacity}%",
+    "format-icons": ["", "", "", "", ""],
+    "tooltip-format": "{time}"
+  },
+
+  "pulseaudio": {
+    // Reduzidos os 3 espaços que tinhas entre o ícone e o volume
+    // Espaço dentro do span (como na bateria): o ícone é largo e sobrepunha o número
+    "format": "<span size='130%' foreground='#89b4fa'>{icon} </span>{volume}%{format_source}",
+    "format-muted": "<span size='130%' foreground='#89b4fa'></span>{format_source}",
+    "format-icons": {
+      "default": ["", "", ""] // Removido o espaço escondido dentro do último ícone
+    },
+    // Só aparece um microfone vermelho quando está silenciado
+    "format-source": "",
+    "format-source-muted": " <span size='130%' foreground='#f38ba8'>󰍭</span>",
+    "on-click": "~/.local/bin/waybar-painel.py som",
+    "on-click-right": "pwvucontrol"
+  },
+
+}

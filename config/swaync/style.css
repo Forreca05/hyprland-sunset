@@ -1,0 +1,48 @@
+/* Catppuccin Mocha, a condizer com a barra e o menu de apps */
+:root {
+  --cc-bg: rgba(11, 15, 43, 0.96);
+  --noti-border-color: #343c6e;
+  --noti-bg: 11, 15, 43;
+  --noti-bg-alpha: 0.96;
+  --noti-bg-darker: #0b0f2b;
+  --noti-bg-hover: #232a55;
+  --noti-bg-focus: rgba(52, 60, 110, 0.6);
+  --noti-close-bg: #343c6e;
+  --noti-close-bg-hover: #f38ba8;
+  --text-color: #cdd6f4;
+  --text-color-disabled: #7f849c;
+  --bg-selected: #ff5c85;
+  --notification-icon-size: 44px;
+  --border: 2px solid #ff5c85;
+  --border-radius: 16px;
+  --notification-shadow: none;
+  --font-size-body: 14px;
+  --font-size-summary: 15px;
+}
+
+* {
+  font-family: "CaskaydiaCove Nerd Font", monospace;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content {
+  padding: 12px 14px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .summary {
+  color: #ff5c85;
+}
+
+/* Urgentes (ex.: bateria fraca) em vermelho */
+.notification-row .notification-background .notification.critical {
+  border: 2px solid #f38ba8;
+}
+
+.notification-row .notification-background .notification.critical .notification-default-action .notification-content .text-box .summary {
+  color: #f38ba8;
+}
+
+.control-center {
+  border: 2px solid #ff5c85;
+  border-radius: 18px;
+  padding: 10px;
+}

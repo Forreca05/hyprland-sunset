@@ -1,0 +1,167 @@
+@import "mocha.css";
+
+/* Paleta tirada do wallpaper sunset-drive.png */
+@define-color noite #0b0f2b;
+@define-color ceu #232a55;
+@define-color ceu2 #343c6e;
+@define-color rosa #ff5c85;
+@define-color sol #ffc46b;
+
+* {
+    font-family: "MesloLGS Nerd Font Mono Bold";
+    font-size: 17px;
+    min-height: 0;
+    font-weight: bold;
+}
+
+window#waybar {
+    background: @noite;
+    color: @text;
+    border-bottom: 2px solid @rosa;
+}
+
+/* ---- Cápsulas: uma à esquerda (ecrãs), outra à direita (estado) ---- */
+#workspaces,
+.modules-right {
+    background-color: @ceu;
+    border-radius: 14px;
+    margin: 5px 9px;
+}
+
+#window {
+    color: @subtext1;
+    margin: 0 8px;
+    padding: 0 8px;
+}
+
+/* ---- Ecrãs: o ativo é uma pastilha cheia e mais larga ---- */
+#workspaces button {
+    color: @subtext0;
+    background: transparent;
+    border: none;
+    border-radius: 14px;
+    box-shadow: none;
+    text-shadow: none;
+    min-width: 18px;
+    padding: 0 6px;
+    transition: all 0.2s ease;
+}
+
+#workspaces button:hover {
+    color: @text;
+    background: @ceu2;
+}
+
+#workspaces button.active {
+    color: @crust;
+    background: linear-gradient(90deg, @rosa, @sol);
+    min-width: 34px;
+}
+
+#workspaces button.urgent {
+    color: @crust;
+    background: @red;
+}
+
+/* ---- Direita: texto neutro, a cor está só nos ícones ---- */
+#custom-vpn,
+#tray,
+#cpu,
+#memory,
+#pulseaudio,
+#battery {
+    color: @text;
+    padding: 0 9px;
+}
+
+#custom-vpn.connected {
+    color: @teal;
+}
+
+#custom-vpn.offline,
+#cpu.high,
+#memory.high,
+#battery.critical:not(.charging) {
+    color: @red;
+}
+
+/* Sino: neutro sem notificações, rosa quando há (o número fica neutro) */
+#custom-notificacoes {
+    color: @text;
+    border-radius: 14px;
+    padding: 0 9px 0 13px;
+    transition: all 0.2s ease;
+}
+
+#custom-notificacoes.notification,
+#custom-notificacoes.inhibited-notification {
+    color: @rosa;
+}
+
+#custom-notificacoes.dnd-none,
+#custom-notificacoes.dnd-notification,
+#custom-notificacoes.dnd-inhibited-none,
+#custom-notificacoes.dnd-inhibited-notification {
+    color: @subtext0;
+}
+
+#custom-notificacoes:hover {
+    background: @ceu2;
+}
+
+/* A hora fecha a cápsula com a mesma pastilha do ecrã ativo */
+#clock {
+    color: @crust;
+    background: linear-gradient(90deg, @sol, @rosa);
+    border-radius: 14px;
+    margin-left: 4px;
+    padding: 0 12px;
+}
+
+/* Menus que abrem a partir da barra (ex.: o do ícone da rede) e dicas */
+menu {
+    background-color: @noite;
+    border: 2px solid @rosa;
+    border-radius: 10px;
+    padding: 8px;
+}
+
+menu menuitem {
+    color: @text;
+    font-size: 14px;
+    padding: 7px 12px;
+    border-radius: 7px;
+}
+
+menu menuitem:hover {
+    background-color: @ceu;
+    color: @rosa;
+}
+
+menu menuitem:disabled {
+    color: @overlay1;
+}
+
+menu separator {
+    background-color: @ceu2;
+    min-height: 1px;
+    margin: 6px 8px;
+}
+
+menu check,
+menu radio {
+    color: @rosa;
+    margin-right: 8px;
+}
+
+tooltip {
+    background-color: @noite;
+    border: 2px solid @rosa;
+    border-radius: 10px;
+}
+
+tooltip label {
+    color: @text;
+    font-size: 14px;
+    padding: 4px;
+}
