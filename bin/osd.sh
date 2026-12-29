@@ -33,7 +33,7 @@ case $1 in
     elif [ "$p" -ge 67 ]; then i=audio-volume-high-symbolic
     elif [ "$p" -ge 34 ]; then i=audio-volume-medium-symbolic
     else i=audio-volume-low-symbolic; fi
-    mostra "$i" "$v" "$([ -n "$m" ] && echo Mudo || echo "$p%")" ;;
+    mostra "$i" "$v" "$([ -n "$m" ] && echo Mute || echo "$p%")" ;;
   mic)
     read -r v m < <(volume @DEFAULT_AUDIO_SOURCE@)
     if [ -n "$m" ]; then mostra microphone-sensitivity-muted-symbolic "" "Microfone desligado"

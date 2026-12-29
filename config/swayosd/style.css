@@ -20,7 +20,7 @@ window#osd label {
   font-family: "CaskaydiaCove Nerd Font", monospace;
   font-size: 16px;
   font-weight: bold;
-  min-width: 46px; /* "100%" e "Mudo" cabem sem mexer na barra */
+  min-width: 46px; /* "100%" e "Mute" cabem sem mexer na barra */
 }
 
 window#osd progressbar,
