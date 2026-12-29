@@ -118,7 +118,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user import-environment DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE")
 
     -- deixa o systemd tratar do start do portal, não forces aqui
-    hl.exec_cmd("waybar & swaync & hypridle & hyprpaper & swayosd-server")
+    hl.exec_cmd("waybar & swaync & hypridle & hyprpaper & swayosd-server & hyprsunset")
     hl.exec_cmd("~/.local/bin/battery-alert.sh")
     hl.exec_cmd("nm-applet --indicator")
 
@@ -263,6 +263,9 @@ hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("hyprlock"))
 
 -- Centro de notificações
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
+
+-- Luz noturna: liga/desliga à mão (o horário está no hyprsunset.conf)
+hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("~/.config/hypr/luz-noturna.sh"))
 
 -- Power menu
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("~/.config/hypr/power.sh"))

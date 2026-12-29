@@ -14,6 +14,8 @@ Menus, labels and code comments are in European Portuguese.
 - **Clickable notifications**: clicking one takes you to the app's window, or opens the app if it's closed
 - **On-screen indicator** for volume, microphone and brightness keys (SwayOSD)
 - **wofi**, **kitty** and **starship** themes to match
+- **Night light** from 21:00 to 7:30, with a shortcut to toggle it
+- **Battery saving** when idle on battery: screen off after 6 minutes, suspend after 15 (not while audio is playing)
 - **Low battery warnings** at 15%, then every 5 minutes from 5%
 
 ## Install
@@ -21,7 +23,7 @@ Menus, labels and code comments are in European Portuguese.
 Made for Hyprland 0.57, which reads `hyprland.lua`. Older versions that only read `hyprland.conf` won't work.
 
 ```bash
-sudo pacman -S --needed hyprland hypridle hyprlock hyprpaper hyprshot waybar swaync swayosd wofi kitty starship \
+sudo pacman -S --needed hyprland hypridle hyprlock hyprpaper hyprshot hyprsunset waybar swaync swayosd wofi kitty starship \
   networkmanager network-manager-applet wireplumber libpulse brightnessctl playerctl wl-clipboard libnotify \
   jq python-gobject gtk4 gtk4-layer-shell libnm gsimplecal polkit-gnome gnome-keyring dolphin \
   ttf-cascadia-code-nerd ttf-meslo-nerd
@@ -49,6 +51,7 @@ The installer copies the files to `~/.config` and `~/.local/bin`. Anything it wo
 | `Super` + `Q` / `E` / `R` | Terminal / files / app menu |
 | `Super` + `C` / `V` | Close / float window |
 | `Super` + `N` | Notification centre |
+| `Super` + `Shift` + `N` | Night light on/off |
 | `Super` + `X` | Power menu |
 | `Super` + `Shift` + `L` | Lock |
 | `Super` + `Shift` + `S` | Screenshot of an area |
