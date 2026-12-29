@@ -62,6 +62,14 @@ hl.layer_rule({
 })
 
 
+-- Indicador de volume e brilho (swayosd): aparece com fade
+hl.layer_rule({
+    name      = "swayosd",
+    match     = { namespace = "swayosd" },
+    animation = "fade",
+})
+
+
 ------------------
 ---- MONITORS ----
 ------------------
@@ -110,7 +118,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user import-environment DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE")
 
     -- deixa o systemd tratar do start do portal, não forces aqui
-    hl.exec_cmd("waybar & swaync & hypridle & hyprpaper")
+    hl.exec_cmd("waybar & swaync & hypridle & hyprpaper & swayosd-server")
     hl.exec_cmd("~/.local/bin/battery-alert.sh")
     hl.exec_cmd("nm-applet --indicator")
 
@@ -259,15 +267,15 @@ hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
 -- Power menu
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("~/.config/hypr/power.sh"))
 
--- Volume
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"),      { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
-hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
-hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
+-- Volume (o osd.sh muda o valor e mostra o indicador no ecrã)
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("~/.local/bin/osd.sh vol+"),      { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("~/.local/bin/osd.sh vol-"),      { locked = true, repeating = true })
+hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("~/.local/bin/osd.sh mudo"),     { locked = true, repeating = true })
+hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("~/.local/bin/osd.sh mic"),   { locked = true, repeating = true })
 
 -- Brightness
-hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl set 5%+"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("~/.local/bin/osd.sh brilho+"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("~/.local/bin/osd.sh brilho-"), { locked = true, repeating = true })
 
 -- Media keys
 hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })

@@ -15,7 +15,7 @@ put() { # source destination
 
 for f in config/*; do put "$f" ~/.config/"$(basename "$f")"; done
 for f in bin/*; do put "$f" ~/.local/bin/"$(basename "$f")"; done
-chmod +x ~/.local/bin/{notificacao-abrir.py,waybar-painel.py,waybar-vpn.sh,battery-alert.sh} ~/.config/hypr/power.sh
+chmod +x ~/.local/bin/{notificacao-abrir.py,waybar-painel.py,waybar-vpn.sh,battery-alert.sh,osd.sh} ~/.config/hypr/power.sh
 
 wall=~/.config/backgrounds/sunset-drive.png
 [ -e "$wall" ] || { mkdir -p "$(dirname "$wall")"; cp wallpaper.png "$wall"; }

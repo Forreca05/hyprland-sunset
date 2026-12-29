@@ -1,0 +1,46 @@
+/* Indicador de volume e brilho, com as cores da barra */
+window#osd {
+  background: #0b0f2b;
+  border: 2px solid #ff5c85;
+  border-radius: 18px;
+}
+
+window#osd #container {
+  margin: 14px 22px;
+}
+
+window#osd image {
+  color: #ff5c85;
+  -gtk-icon-size: 26px;
+  min-width: 34px;
+}
+
+window#osd label {
+  color: #cdd6f4;
+  font-family: "CaskaydiaCove Nerd Font", monospace;
+  font-size: 16px;
+  font-weight: bold;
+  min-width: 46px; /* "100%" e "Mudo" cabem sem mexer na barra */
+}
+
+window#osd progressbar,
+window#osd trough,
+window#osd progress {
+  min-height: 8px;
+  border: none;
+  border-radius: 8px;
+}
+
+window#osd trough {
+  background: #343c6e;
+}
+
+window#osd progress {
+  background: linear-gradient(90deg, #ffc46b, #ff5c85);
+}
+
+/* Sem som ou microfone desligado */
+window#osd image:disabled,
+window#osd progressbar:disabled {
+  opacity: 0.5;
+}

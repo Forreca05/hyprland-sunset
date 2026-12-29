@@ -12,6 +12,7 @@ Menus, labels and code comments are in European Portuguese.
 - **Waybar** with clickable network and sound panels, and CPU/RAM warnings that only show above 85%
 - **Notification bell** in the bar, with a counter, a notification centre and Do Not Disturb
 - **Clickable notifications**: clicking one takes you to the app's window, or opens the app if it's closed
+- **On-screen indicator** for volume, microphone and brightness keys (SwayOSD)
 - **wofi**, **kitty** and **starship** themes to match
 - **Low battery warnings** at 15%, then every 5 minutes from 5%
 
@@ -20,7 +21,7 @@ Menus, labels and code comments are in European Portuguese.
 Made for Hyprland 0.57, which reads `hyprland.lua`. Older versions that only read `hyprland.conf` won't work.
 
 ```bash
-sudo pacman -S --needed hyprland hypridle hyprlock hyprpaper hyprshot waybar swaync wofi kitty starship \
+sudo pacman -S --needed hyprland hypridle hyprlock hyprpaper hyprshot waybar swaync swayosd wofi kitty starship \
   networkmanager network-manager-applet wireplumber libpulse brightnessctl playerctl wl-clipboard libnotify \
   jq python-gobject gtk4 gtk4-layer-shell libnm gsimplecal polkit-gnome gnome-keyring dolphin \
   ttf-cascadia-code-nerd ttf-meslo-nerd
